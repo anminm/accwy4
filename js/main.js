@@ -151,8 +151,8 @@ function initHomePage() {
                 imgHtml = `<img src="${paths[0]}" alt="${product.name}" style="width:100%;height:100%;object-fit:contain;">`;
             }
             return `
-                <div class="product-card" style="cursor:pointer;" onclick="window.location.href='product-detail.html?id=${product.id}'">
-                    <div class="product-img" style="background:#1a1a1a;display:flex;align-items:center;justify-content:center;position:relative;" onclick="window.location.href='product-detail.html?id=${product.id}'">
+                <div class="product-card" style="cursor:pointer;" onclick="window.location.href='/product/${product.id}'">
+                    <div class="product-img" style="background:#1a1a1a;display:flex;align-items:center;justify-content:center;position:relative;" onclick="window.location.href='/product/${product.id}'">
                         ${imgHtml}
                     </div>
                     <div class="product-info" onclick="event.stopPropagation()">
@@ -160,7 +160,7 @@ function initHomePage() {
                         <h3 class="product-name">${product.name}</h3>
                         <p class="product-brand">${product.brand} | ${product.model} | ${product.year}</p>
                         <div class="product-card-footer">
-                            <a href="product-detail.html?id=${product.id}" class="product-link" style="text-decoration:none;">View Details →</a>
+                            <a href="/product/${product.id}" class="product-link" style="text-decoration:none;">View Details →</a>
                         </div>
                     </div>
                 </div>
@@ -171,7 +171,7 @@ function initHomePage() {
     const categoryGrid = document.getElementById('categoryGrid');
     if (categoryGrid) {
         categoryGrid.innerHTML = CATEGORIES.map(cat => `
-            <div class="category-card" onclick="window.location.href='products.html?category=${encodeURIComponent(cat.name)}'">
+            <div class="category-card" onclick="window.location.href='/products?category=${encodeURIComponent(cat.name)}'">
                 <div class="category-name">${cat.name}</div>
             </div>
         `).join('');
@@ -180,7 +180,7 @@ function initHomePage() {
        const brandWall = document.getElementById('brandWall');
     if (brandWall) {
         brandWall.innerHTML = BRANDS.map(brand => `
-            <div class="brand-item" style="cursor:pointer;" onclick="window.location.href='products.html?brand=${encodeURIComponent(brand)}'">
+            <div class="brand-item" style="cursor:pointer;" onclick="window.location.href='/products?brand=${encodeURIComponent(brand)}'">
                 ${brand}
             </div>
         `).join('');
@@ -203,8 +203,8 @@ function initHomePage() {
     function executeHomeSearch() {
         if (!homeSearchInput) return;
         const term = homeSearchInput.value.trim();
-        if (term) window.location.href = `products.html?search=${encodeURIComponent(term)}`;
-        else window.location.href = `products.html`;
+        if (term) window.location.href = `/products?search=${encodeURIComponent(term)}`;
+        else window.location.href = `/products`;
     }
     if (homeSearchBtn) homeSearchBtn.addEventListener('click', executeHomeSearch);
     if (homeSearchInput) {
@@ -306,8 +306,8 @@ function initProductsPage() {
                     imgHtml = `<img src="${paths[0]}" alt="${product.name}" style="width:100%;height:100%;object-fit:contain;">`;
                 }
                 return `
-                    <div class="product-card" style="cursor:pointer;" onclick="window.location.href='product-detail.html?id=${product.id}'">
-                        <div class="product-img" style="background:#1a1a1a;display:flex;align-items:center;justify-content:center;position:relative;" onclick="window.location.href='product-detail.html?id=${product.id}'">
+                    <div class="product-card" style="cursor:pointer;" onclick="window.location.href='/product/${product.id}'">
+                        <div class="product-img" style="background:#1a1a1a;display:flex;align-items:center;justify-content:center;position:relative;" onclick="window.location.href='/product/${product.id}'">
                             ${imgHtml}
                         </div>
                         <div class="product-info" onclick="event.stopPropagation()">
@@ -315,7 +315,7 @@ function initProductsPage() {
                             <h3 class="product-name">${product.name}</h3>
                             <p class="product-brand">${product.brand} | ${product.model} | ${product.year}</p>
                             <div class="product-card-footer">
-                                <a href="product-detail.html?id=${product.id}" class="product-link" style="text-decoration:none;">View Details →</a>
+                                <a href="/product/${product.id}" class="product-link" style="text-decoration:none;">View Details →</a>
                             </div>
                         </div>
                     </div>
@@ -484,8 +484,8 @@ function initProductDetailPage() {
                 imgHtml = `<img src="${paths[0]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;">`;
             }
             return `
-                <div class="product-card" style="cursor:pointer;" onclick="window.location.href='product-detail.html?id=${p.id}'">
-                    <div class="product-img" style="background:#1a1a1a;display:flex;align-items:center;justify-content:center;position:relative;" onclick="window.location.href='product-detail.html?id=${p.id}'">
+                <div class="product-card" style="cursor:pointer;" onclick="window.location.href='/product/${p.id}'">
+                    <div class="product-img" style="background:#1a1a1a;display:flex;align-items:center;justify-content:center;position:relative;" onclick="window.location.href='/product/${p.id}'">
                         ${imgHtml}
                     </div>
                     <div class="product-info" onclick="event.stopPropagation()">
@@ -493,7 +493,7 @@ function initProductDetailPage() {
                         <h3 class="product-name">${p.name}</h3>
                         <p class="product-brand">${p.brand} | ${p.model} | ${p.year}</p>
                         <div class="product-card-footer">
-                            <a href="product-detail.html?id=${p.id}" class="product-link" style="text-decoration:none;">View Details →</a>
+                            <a href="/product/${p.id}" class="product-link" style="text-decoration:none;">View Details →</a>
                         </div>
                     </div>
                 </div>

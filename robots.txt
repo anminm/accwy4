@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Internal tooling — not for indexing
+Disallow: /generator.html
+
+Sitemap: https://accwy.com/sitemap.xml

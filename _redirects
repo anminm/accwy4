@@ -1,0 +1,6 @@
+# 内部工具页不外露
+/generator.html            /                 301
+/generator                 /                 301
+
+# 旧的 .php 伪路由（服务端从来不存在，之前落到首页）
+/product-detail.php        /products         301
